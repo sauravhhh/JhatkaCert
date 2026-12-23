@@ -117,7 +117,7 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
   <div class="steps">
    <div class="step"><i>1</i><div><b>Scan the QR code</b><span>Every certificate has a QR code. It contains the shop details, certificate number, declared standards and a checksum code, all inside the QR itself.</span></div></div>
    <div class="step"><i>2</i><div><b>Details open on this page</b><span>Scanning the QR, or opening the copied verify link, brings you here and shows the certificate details. It works on any phone, no app or login needed.</span></div></div>
-   <div class="step"><i>3</i><div><b>Checksum is checked</b><span>The page recalculates the checksum from the details. If it matches, you see “Details match QR checksum”. If any detail was changed after the certificate was made, it shows a checksum mismatch warning.</span></div></div>
+   <div class="step"><i>3</i><div><b>Checksum is checked</b><span>The page recalculates the checksum from the details. If any detail was changed after the certificate was made, it shows a checksum mismatch warning.</span></div></div>
    <div class="step"><i>4</i><div><b>Or enter the certificate number</b><span>Manual lookup searches certificates generated or downloaded on this same device. A certificate made on another phone will not be found by number here — scan its QR code instead.</span></div></div>
   </div>
  </section>
@@ -2537,7 +2537,7 @@ function showVerify(d,source){
  const stds=STANDARDS.filter((_,i)=>d.s&&d.s[i]==="1");
  card.innerHTML=`<h2>Certificate verification</h2>
   <span class="badge ok">Certificate found</span>
-  <span class="badge" style="background:#f5f5f4;color:#44403c">${ok?"Details match QR checksum":"Checksum mismatch — details may be altered"}</span>
+  ${ok?"":'<span class="badge" style="background:#fee2e2;color:#991b1b">Checksum mismatch — details may be altered</span>'}
   <div class="vgrid">
    <div><b>Business</b>${esc(d.b)}</div><div><b>Owner</b>${esc(d.o)}</div>
    <div><b>Address</b>${esc([d.a,d.c].filter(Boolean).join(", "))}</div><div><b>Phone</b>${esc(d.p)}</div>
