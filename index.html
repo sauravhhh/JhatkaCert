@@ -2544,7 +2544,6 @@ function showVerify(d,source){
    <div><b>Certificate no.</b>${esc(d.n)}</div>
   </div>
   ${stds.length?`<p style="font-size:14.5px;margin:14px 0 4px"><b>Standards declared:</b><br>${stds.map(s=>"✓ "+esc(s)).join("<br>")}</p>`:""}
-  <p class="note">Source: ${source}.</p>
   <div class="actions"><button class="ghost" onclick="document.getElementById('verifyBox').style.display='none';history.replaceState(null,'',location.pathname)">Close</button></div>`;
  box.style.display="block";setTimeout(()=>box.scrollIntoView({behavior:"smooth"}),60);
 }
