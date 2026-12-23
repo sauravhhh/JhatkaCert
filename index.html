@@ -86,7 +86,7 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
    <button class="ghost" id="print">Print</button>
    <button class="ghost" id="copylink">Copy verify link</button>
   </div>
-  <p class="note">A4 landscape PDF, ready to print and display in the shop. This is a template certificate — it is not a government certificate and does not claim any official authority. The shop is responsible for the accuracy of the details and standards declared.</p>
+  <p class="note">A4 landscape PDF, ready to print and display in the shop.</p>
  </section>
 </main>
 <footer>JhatkaCert · Certificate details stay on your device, nothing is uploaded.</footer>
@@ -2467,7 +2467,7 @@ function showVerify(d,source){
    <div><b>Certificate no.</b>${esc(d.n)}</div>
   </div>
   ${stds.length?`<p style="font-size:14.5px;margin:14px 0 4px"><b>Standards declared:</b><br>${stds.map(s=>"✓ "+esc(s)).join("<br>")}</p>`:""}
-  <p class="note">Source: ${source}. Static verification only: this page has no central registry, so it confirms the details encoded in the QR/link (or saved on this device). It cannot confirm who issued the certificate or that the standards are actually followed. This is not a government certificate.</p>
+  <p class="note">Source: ${source}.</p>
   <div class="actions"><button class="ghost" onclick="document.getElementById('verifyBox').style.display='none';history.replaceState(null,'',location.pathname)">Close</button></div>`;
  box.style.display="block";box.scrollIntoView({behavior:"smooth"});
 }
@@ -2575,8 +2575,6 @@ function draw(){
  x.beginPath();x.moveTo(180,H-192);x.lineTo(480,H-192);x.stroke();
  x.fillStyle="#78716c";x.font="24px system-ui,sans-serif";
  x.fillText("Shop Owner",330,H-158);
- x.font="21px system-ui,sans-serif";x.fillStyle="#a8a29e";
- x.fillText("Template certificate. Not a government certificate.",W/2,H-96);
 }
 document.addEventListener("input",()=>{draw();save();});
 load();draw();
