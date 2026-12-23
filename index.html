@@ -14,7 +14,21 @@ header{padding:20px 16px 4px;max-width:1180px;margin:auto;display:flex;align-ite
 .logo{width:42px;height:42px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px;flex:none}
 h1{font-size:22px;margin:0;letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:13.5px;margin:2px 0 0}
-main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+main{max-width:1180px;margin:auto;padding:16px}
+nav.tabs{max-width:1180px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer}
+nav.tabs button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.panel .card{max-width:780px;margin:auto}
+.panel .preview{max-width:1020px}
+.panelhead{max-width:780px;margin:6px auto 16px;text-align:center}
+.panelhead h2{font-size:26px;margin:0 0 6px;letter-spacing:-.02em;text-transform:none;color:var(--ink)}
+.panelhead p{color:var(--muted);margin:0;font-size:15px;line-height:1.55}
+.stdgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:auto}
+.stditem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stditem b{display:block;font-size:15.5px;margin-bottom:5px}.stditem span{color:var(--muted);font-size:14px;line-height:1.55}
+.stditem i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#7a1f1f14;color:var(--brand);font-style:normal;font-weight:800;margin-bottom:10px}
+@media(max-width:640px){.stdgrid{grid-template-columns:1fr}nav.tabs button{flex:1;padding:11px 8px;font-size:14px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 14px}
 label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
@@ -27,14 +41,13 @@ input:focus{outline:2px solid #d6a41933;border-color:var(--gold)}
 .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f5f5f4;font-size:14.5px;cursor:pointer}
 .check:last-child{border-bottom:0}
 .check input{width:19px;height:19px;margin-top:1px;accent-color:var(--brand);flex:none}
-.preview{position:sticky;top:16px}
 canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fffdf7;box-shadow:0 10px 30px #00000012}
 .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 button.primary{flex:1;min-width:180px;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
 button.ghost{flex:1;min-width:130px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;font-size:16px;font-weight:600;cursor:pointer}
 button:active{transform:scale(.99)}
 .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:14px 2px 0}
-#verifyBox{display:none;max-width:1180px;margin:14px auto 0;padding:0 16px}
+#verifyBox{display:none;max-width:780px;margin:16px auto 0}
 #verifyBox .card{border-color:#b4530966}
 .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
 .badge.ok{background:#dcfce7;color:#166534}.badge.exp{background:#fee2e2;color:#991b1b}
@@ -43,10 +56,11 @@ button:active{transform:scale(.99)}
 .lookup{display:flex;gap:8px;margin-top:12px}.lookup input{flex:1}
 .lookup button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer}
 footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-size:12.5px}
-@media(max-width:860px){main{grid-template-columns:1fr}.preview{position:static}}
+
 @media print{
  @page{size:A4 landscape;margin:0}
- body{background:#fff}header,footer,.formcard,.actions,.note,.preview h2{display:none!important}
+ body{background:#fff}header,nav.tabs,footer,.actions,.note,.preview h2,.panelhead{display:none!important}
+ .panel{display:none!important}#panel-download{display:block!important}
  main{display:block;padding:0}.card{border:0;padding:0}
  canvas{border:0;border-radius:0;box-shadow:none;width:100vw;height:100vh;object-fit:contain}
 }
@@ -55,10 +69,17 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
 <body>
 <header>
  <div class="logo">J</div>
- <div><h1>JhatkaCert</h1><p class="sub">Fill the form · preview live · download PDF</p></div>
+ <div><h1>JhatkaCert</h1><p class="sub">Jhatka certification for meat shops</p></div>
 </header>
-<div id="verifyBox"><section class="card" id="verifyCard"></section></div>
+<nav class="tabs" role="tablist" aria-label="JhatkaCert sections">
+ <button role="tab" data-tab="get" class="active" aria-selected="true">Get Certified</button>
+ <button role="tab" data-tab="verify" aria-selected="false">Verify</button>
+ <button role="tab" data-tab="standards" aria-selected="false">Standards</button>
+ <button role="tab" data-tab="download" aria-selected="false">Download PDF</button>
+</nav>
 <main>
+<div class="panel active" id="panel-get">
+ <div class="panelhead"><h2>Get Certified</h2><p>Fill your shop details and select the standards you follow.</p></div>
  <section class="card formcard">
   <h2>Shop details</h2>
   <label>Business / shop name</label><input type="text" id="business" placeholder="e.g. Sharma Meat Shop" autocomplete="organization">
@@ -73,11 +94,37 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
   <div class="certno"><input type="text" id="certno"><button class="mini" id="regen" title="New number" aria-label="Generate new certificate number">↻</button></div>
   <h2 style="margin-top:22px">Standards followed</h2>
   <div id="checks"></div>
-  <h2 style="margin-top:22px">Verify a certificate</h2>
-  <p class="note" style="margin:0">Enter a certificate no. saved on this device, or scan the QR on a printed certificate.</p>
-  <div class="lookup"><input type="text" id="lookupId" placeholder="e.g. JC-2026-1234"><button id="lookupBtn">Verify</button></div>
+  <div class="actions"><button class="primary" id="toDownload">Preview &amp; Download PDF →</button></div>
+ </section>
+</div>
+
+<div class="panel" id="panel-verify">
+ <div class="panelhead"><h2>Verify Certificate</h2><p>Enter a certificate number saved on this device, or scan the QR code printed on a certificate.</p></div>
+ <section class="card">
+  <h2>Certificate number</h2>
+  <div class="lookup" style="margin-top:0"><input type="text" id="lookupId" placeholder="e.g. JC-2026-1234"><button id="lookupBtn">Verify</button></div>
   <p class="note" id="lookupMsg"></p>
  </section>
+ <div id="verifyBox"><section class="card" id="verifyCard"></section></div>
+</div>
+
+<div class="panel" id="panel-standards">
+ <div class="panelhead"><h2>Jhatka Standards</h2><p>The standards a certified shop declares and follows.</p></div>
+ <div class="stdgrid">
+  <div class="stditem"><i>✓</i><b>Jhatka method</b><span>Jhatka method followed for slaughter.</span></div>
+  <div class="stditem"><i>✓</i><b>Hygiene</b><span>Hygienic slaughter, cutting and handling.</span></div>
+  <div class="stditem"><i>✓</i><b>No halal cross-contact</b><span>No halal cross-contact in storage or preparation.</span></div>
+  <div class="stditem"><i>✓</i><b>Separate equipment</b><span>Separate storage, knives and utensils maintained.</span></div>
+  <div class="stditem"><i>✓</i><b>Fresh meat only</b><span>Fresh meat only — no mixing with old stock.</span></div>
+  <div class="stditem"><i>✓</i><b>Clean water &amp; waste</b><span>Clean water used; waste disposed daily.</span></div>
+  <div class="stditem"><i>✓</i><b>Trained staff</b><span>Staff trained in hygiene and safe handling.</span></div>
+  <div class="stditem"><i>✓</i><b>Daily cleaning</b><span>Daily cleaning of shop and equipment.</span></div>
+ </div>
+ <div class="actions" style="max-width:780px;margin:18px auto 0"><button class="primary" id="stdToGet">Get Certified →</button></div>
+</div>
+
+<div class="panel" id="panel-download">
+ <div class="panelhead"><h2>Download PDF</h2><p>Preview your certificate, then download the A4 landscape PDF.</p></div>
  <section class="card preview">
   <h2>Preview</h2>
   <canvas id="cert" width="1754" height="1240"></canvas>
@@ -88,6 +135,7 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
   </div>
   <p class="note">A4 landscape PDF, ready to print and display in the shop.</p>
  </section>
+</div>
 </main>
 <footer>JhatkaCert · Certificate details stay on your device, nothing is uploaded.</footer>
 <script>
@@ -2408,6 +2456,19 @@ STANDARDS.forEach((s,i)=>{
  l.innerHTML=`<input type="checkbox" data-std="${i}" ${i<6?"checked":""}><span>${s}</span>`;
  checksEl.appendChild(l);
 });
+function showTab(name,updateHash=true){
+ document.querySelectorAll("nav.tabs button").forEach(b=>{
+  const on=b.dataset.tab===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",on);
+ });
+ document.querySelectorAll(".panel").forEach(pn=>pn.classList.toggle("active",pn.id==="panel-"+name));
+ if(updateHash)history.replaceState(null,"","#"+name);
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(name==="download")draw();
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("toDownload").onclick=()=>showTab("download");
+$("stdToGet").onclick=()=>showTab("get");
+
 function newCertNo(){
  const y=new Date().getFullYear();
  const r=Math.floor(1000+Math.random()*9000);
@@ -2455,6 +2516,7 @@ function saveCert(){
 }
 function esc(t){return String(t||"—").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
 function showVerify(d,source){
+ showTab("verify",false);
  const box=$("verifyBox"),card=$("verifyCard");
  const ok=d.k===checksum(d);
  const stds=STANDARDS.filter((_,i)=>d.s&&d.s[i]==="1");
@@ -2469,7 +2531,7 @@ function showVerify(d,source){
   ${stds.length?`<p style="font-size:14.5px;margin:14px 0 4px"><b>Standards declared:</b><br>${stds.map(s=>"✓ "+esc(s)).join("<br>")}</p>`:""}
   <p class="note">Source: ${source}.</p>
   <div class="actions"><button class="ghost" onclick="document.getElementById('verifyBox').style.display='none';history.replaceState(null,'',location.pathname)">Close</button></div>`;
- box.style.display="block";box.scrollIntoView({behavior:"smooth"});
+ box.style.display="block";setTimeout(()=>box.scrollIntoView({behavior:"smooth"}),60);
 }
 function checkHash(){
  const m=location.hash.match(/#verify=([A-Za-z0-9\-_]+)/);if(!m)return;
@@ -2493,7 +2555,11 @@ $("copylink").onclick=async()=>{
  catch(e){prompt("Copy verify link:",url);}
  setTimeout(()=>$("copylink").textContent="Copy verify link",2000);
 };
-window.addEventListener("hashchange",checkHash);
+window.addEventListener("hashchange",()=>{
+ const t=location.hash.replace("#","");
+ if(["get","verify","standards","download"].includes(t))showTab(t,false);
+ else checkHash();
+});
 
 function wrap(ctx,text,maxW){
  const words=String(text).split(/\s+/);const lines=[];let line="";
@@ -2618,6 +2684,8 @@ $("download").onclick=()=>{
  },"image/jpeg",0.92);
 };
 $("print").onclick=()=>{draw();saveCert();window.print();};
+const _t=location.hash.replace("#","");
+if(["get","verify","standards","download"].includes(_t))showTab(_t,false);
 checkHash();
 </script>
 </body>
