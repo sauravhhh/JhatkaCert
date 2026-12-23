@@ -3,9 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JhatkaCert — Jhatka Certificate Generator</title>
-<meta name="description" content="Generate and download a Jhatka certification PDF for your shop. Fill the form, preview live, download A4 landscape PDF.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1f1f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='Georgia'%3EJ%3C/text%3E%3C/svg%3E">
+<title>JhatkaCert — Jhatka Certification for Meat Shops</title>
+<meta name="description" content="Get a Jhatka certificate for your meat shop. Fill shop details, choose standards, download an A4 PDF with QR verification. Verify any certificate by QR code or certificate number.">
+<meta name="keywords" content="Jhatka certificate, Jhatka certification, meat shop certificate, Jhatka verified, QR certificate verification">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#7a1f1f">
+<link rel="canonical" href="https://sauravhhh.com/JhatkaCert/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JhatkaCert">
+<meta property="og:title" content="JhatkaCert — Jhatka Certification for Meat Shops">
+<meta property="og:description" content="Generate a Jhatka certificate PDF with QR verification for your meat shop, and verify certificates by QR or number.">
+<meta property="og:url" content="https://sauravhhh.com/JhatkaCert/">
+<meta property="og:image" content="https://sauravhhh.com/JhatkaCert/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JhatkaCert — Jhatka Certification for Meat Shops">
+<meta name="twitter:description" content="Generate a Jhatka certificate PDF with QR verification, and verify certificates by QR or number.">
+<meta name="twitter:image" content="https://sauravhhh.com/JhatkaCert/icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JhatkaCert","url":"https://sauravhhh.com/JhatkaCert/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Generate a Jhatka certificate PDF with QR verification for meat shops, and verify certificates by QR code or certificate number.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1c1917;--muted:#78716c;--line:#e7e5e4;--brand:#7a1f1f;--gold:#b45309;--bg:#faf9f7;--card:#fff}
@@ -61,11 +80,38 @@ button:active{transform:scale(.99)}
 .step i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-weight:800;font-size:14px;flex:none}
 .step b{display:block;font-size:15.5px;margin:3px 0 4px}
 .step span{color:var(--muted);font-size:14.5px;line-height:1.6}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:50}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid #b4530966;outline-offset:2px}
+.hero{max-width:1180px;margin:18px auto 0;padding:0 16px}
+.hero-in{background:linear-gradient(135deg,#7a1f1f,#5c1616);color:#fff;border-radius:22px;padding:34px 26px;text-align:center}
+.hero .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f5d0a9;margin:0 0 10px}
+.hero h2{font-family:Georgia,serif;font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 auto 12px;max-width:720px}
+.hero p.lead{color:#f3e2e2;font-size:16.5px;line-height:1.6;margin:0 auto 22px;max-width:640px}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero-cta button{border-radius:12px;padding:15px 26px;font-size:16px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.hero-cta .cta-main{background:#fff;color:var(--brand)}
+.hero-cta .cta-ghost{background:transparent;color:#fff;border-color:#ffffff88}
+.hero-points{display:flex;gap:8px 26px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:#f3e2e2;font-size:14px}
+.hero-points span::before{content:"✓ ";color:#f5d0a9;font-weight:800}
+.faq{max-width:780px;margin:auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer}
+.faq p{color:var(--muted);font-size:15px;line-height:1.65;margin:10px 0 2px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:22px}
+.foot-in{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.foot-brand b{font-size:16px;color:var(--ink)}
+.foot-links{display:flex;gap:6px;flex-wrap:wrap}
+.foot-links button{border:0;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;padding:6px 8px}
+.foot-links button:hover{color:var(--brand)}
+@media(max-width:640px){.hero-in{padding:28px 18px}.hero-cta button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-size:12.5px}
 
 @media print{
  @page{size:A4 landscape;margin:0}
- body{background:#fff}header,nav.tabs,footer,.actions,.note,.preview h2,.panelhead{display:none!important}
+ body{background:#fff}header,.hero,nav.tabs,footer,.skip,.actions,.note,.preview h2,.panelhead{display:none!important}
  .panel{display:none!important}#panel-download{display:block!important}
  main{display:block;padding:0}.card{border:0;padding:0}
  canvas{border:0;border-radius:0;box-shadow:none;width:100vw;height:100vh;object-fit:contain}
@@ -73,6 +119,7 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
  <div class="logo">J</div>
  <div><h1>JhatkaCert</h1><p class="sub">Jhatka certification for meat shops</p></div>
@@ -81,23 +128,37 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
  <button role="tab" data-tab="get" class="active" aria-selected="true">Get Certified</button>
  <button role="tab" data-tab="verify" aria-selected="false">Verify</button>
  <button role="tab" data-tab="standards" aria-selected="false">Standards</button>
+ <button role="tab" data-tab="how" aria-selected="false">How it works</button>
+ <button role="tab" data-tab="faq" aria-selected="false">FAQ</button>
  <button role="tab" data-tab="download" aria-selected="false">Download PDF</button>
 </nav>
-<main>
+<section class="hero" aria-label="About JhatkaCert">
+ <div class="hero-in">
+  <p class="eyebrow">Jhatka Certification</p>
+  <h2>Show your customers your meat is Jhatka</h2>
+  <p class="lead">Create a professional Jhatka certificate for your shop in minutes. Download the PDF, display it in your shop, and let anyone verify it by scanning the QR code.</p>
+  <div class="hero-cta">
+   <button class="cta-main" data-goto="get">Get Certified</button>
+   <button class="cta-ghost" data-goto="verify">Verify a Certificate</button>
+  </div>
+  <div class="hero-points"><span>Free PDF download</span><span>QR verification</span><span>No login needed</span><span>Works on any phone</span></div>
+ </div>
+</section>
+<main id="main">
 <div class="panel active" id="panel-get">
  <div class="panelhead"><h2>Get Certified</h2><p>Fill your shop details and select the standards you follow.</p></div>
  <section class="card formcard">
   <h2>Shop details</h2>
-  <label>Business / shop name</label><input type="text" id="business" placeholder="e.g. Sharma Meat Shop" autocomplete="organization">
-  <label>Owner name</label><input type="text" id="owner" placeholder="e.g. Ramesh Sharma" autocomplete="name">
-  <label>Address</label><input type="text" id="address" placeholder="Shop no., market, road">
+  <label>Business / shop name</label><input type="text" id="business" aria-label="Business or shop name" placeholder="e.g. Sharma Meat Shop" autocomplete="organization">
+  <label>Owner name</label><input type="text" id="owner" aria-label="Owner name" placeholder="e.g. Ramesh Sharma" autocomplete="name">
+  <label>Address</label><input type="text" id="address" aria-label="Address" placeholder="Shop no., market, road">
   <div class="row">
-   <div><label>City</label><input type="text" id="city" placeholder="e.g. Guwahati"></div>
-   <div><label>Phone</label><input type="tel" id="phone" placeholder="Mobile number" autocomplete="tel"></div>
+   <div><label>City</label><input type="text" id="city" aria-label="City" placeholder="e.g. Guwahati"></div>
+   <div><label>Phone</label><input type="tel" id="phone" aria-label="Phone" placeholder="Mobile number" autocomplete="tel"></div>
   </div>
   <h2 style="margin-top:22px">Certificate</h2>
   <label>Certificate no.</label>
-  <div class="certno"><input type="text" id="certno"><button class="mini" id="regen" title="New number" aria-label="Generate new certificate number">↻</button></div>
+  <div class="certno"><input type="text" id="certno" aria-label="Certificate number"><button class="mini" id="regen" title="New number" aria-label="Generate new certificate number">↻</button></div>
   <h2 style="margin-top:22px">Standards followed</h2>
   <div id="checks"></div>
   <div class="actions"><button class="primary" id="toDownload">Preview &amp; Download PDF →</button></div>
@@ -108,7 +169,7 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
  <div class="panelhead"><h2>Verify Certificate</h2><p>Enter a certificate number saved on this device, or scan the QR code printed on a certificate.</p></div>
  <section class="card">
   <h2>Certificate number</h2>
-  <div class="lookup" style="margin-top:0"><input type="text" id="lookupId" placeholder="e.g. JC-2026-1234"><button id="lookupBtn">Verify</button></div>
+  <div class="lookup" style="margin-top:0"><input type="text" id="lookupId" aria-label="Certificate number to verify" placeholder="e.g. JC-2026-1234"><button id="lookupBtn">Verify</button></div>
   <p class="note" id="lookupMsg"></p>
  </section>
  <div id="verifyBox"><section class="card" id="verifyCard"></section></div>
@@ -138,6 +199,33 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
  <div class="actions" style="max-width:780px;margin:18px auto 0"><button class="primary" id="stdToGet">Get Certified →</button></div>
 </div>
 
+
+<div class="panel" id="panel-how">
+ <div class="panelhead"><h2>How It Works</h2><p>From shop details to a verified certificate on your wall.</p></div>
+ <section class="card">
+  <div class="steps">
+   <div class="step"><i>1</i><div><b>Fill your shop details</b><span>Enter your business name, owner name, address, city and phone in the Get Certified section.</span></div></div>
+   <div class="step"><i>2</i><div><b>Select your standards</b><span>Tick the Jhatka standards your shop follows, like the Jhatka method, hygiene and no halal cross-contact. Only ticked standards appear on your certificate.</span></div></div>
+   <div class="step"><i>3</i><div><b>Download the PDF</b><span>Preview the certificate and download the A4 landscape PDF, or print it directly. A certificate number and QR code are added automatically.</span></div></div>
+   <div class="step"><i>4</i><div><b>Display it in your shop</b><span>Put the printed certificate where customers can see it. Anyone can scan the QR code with their phone camera to verify your certificate instantly.</span></div></div>
+  </div>
+  <div class="actions"><button class="primary" data-goto="get">Get Certified →</button></div>
+ </section>
+</div>
+
+<div class="panel" id="panel-faq">
+ <div class="panelhead"><h2>Frequently Asked Questions</h2><p>Common questions about JhatkaCert.</p></div>
+ <div class="faq">
+  <details><summary>What is JhatkaCert?</summary><p>JhatkaCert helps meat shops create a Jhatka certificate showing the standards they follow. The certificate is downloaded as a PDF with a QR code that customers can scan to verify it.</p></details>
+  <details><summary>How do I get certified?</summary><p>Open Get Certified, fill your shop details, select the standards you follow, then download the PDF from the Download PDF section. Print it and display it in your shop.</p></details>
+  <details><summary>How does QR verification work?</summary><p>The QR code on the certificate contains the shop details, certificate number, declared standards and a checksum. Scanning it opens the Verify section with those details, on any phone, with no app or login.</p></details>
+  <details><summary>Can I verify by certificate number?</summary><p>Yes, in the Verify section. Manual lookup finds certificates generated or downloaded on the same device. For a certificate made on another phone, scan its QR code instead.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Generating, downloading and verifying certificates is free, and no account or login is needed.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Certificate details stay on your device. Nothing is uploaded to a server, which is also why manual number lookup only works on the device that made the certificate.</p></details>
+  <details><summary>What size is the certificate?</summary><p>The PDF is A4 landscape, ready to print and frame or display in your shop.</p></details>
+ </div>
+</div>
+
 <div class="panel" id="panel-download">
  <div class="panelhead"><h2>Download PDF</h2><p>Preview your certificate, then download the A4 landscape PDF.</p></div>
  <section class="card preview">
@@ -152,7 +240,19 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
  </section>
 </div>
 </main>
-<footer>JhatkaCert · Certificate details stay on your device, nothing is uploaded.</footer>
+<footer>
+ <div class="foot-in">
+  <div class="foot-brand"><b>JhatkaCert</b><br>Jhatka certification for meat shops.<br>Certificate details stay on your device, nothing is uploaded.</div>
+  <nav class="foot-links" aria-label="Footer">
+   <button data-goto="get">Get Certified</button>
+   <button data-goto="verify">Verify</button>
+   <button data-goto="standards">Standards</button>
+   <button data-goto="how">How it works</button>
+   <button data-goto="faq">FAQ</button>
+   <button data-goto="download">Download PDF</button>
+  </nav>
+ </div>
+</footer>
 <script>
 //---------------------------------------------------------------------
 //
@@ -2483,6 +2583,7 @@ function showTab(name,updateHash=true){
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $("toDownload").onclick=()=>showTab("download");
 $("stdToGet").onclick=()=>showTab("get");
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
 
 function newCertNo(){
  const y=new Date().getFullYear();
@@ -2571,7 +2672,7 @@ $("copylink").onclick=async()=>{
 };
 window.addEventListener("hashchange",()=>{
  const t=location.hash.replace("#","");
- if(["get","verify","standards","download"].includes(t))showTab(t,false);
+ if(["get","verify","standards","how","faq","download"].includes(t))showTab(t,false);
  else checkHash();
 });
 
@@ -2699,8 +2800,9 @@ $("download").onclick=()=>{
 };
 $("print").onclick=()=>{draw();saveCert();window.print();};
 const _t=location.hash.replace("#","");
-if(["get","verify","standards","download"].includes(_t))showTab(_t,false);
+if(["get","verify","standards","how","faq","download"].includes(_t))showTab(_t,false);
 checkHash();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
