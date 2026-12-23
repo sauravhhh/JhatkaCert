@@ -19,7 +19,7 @@ main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-column
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 14px}
 label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
 label:first-of-type{margin-top:0}
-input[type=text],input[type=tel],input[type=date]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+input[type=text],input[type=tel]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
 input:focus{outline:2px solid #d6a41933;border-color:var(--gold)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .certno{display:flex;gap:8px}.certno input{flex:1}
@@ -71,12 +71,6 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
   <h2 style="margin-top:22px">Certificate</h2>
   <label>Certificate no.</label>
   <div class="certno"><input type="text" id="certno"><button class="mini" id="regen" title="New number" aria-label="Generate new certificate number">↻</button></div>
-  <div class="row">
-   <div><label>Issue date</label><input type="date" id="issue"></div>
-   <div><label>Expiry date</label><input type="date" id="expiry"></div>
-  </div>
-  <label>Certifier name</label><input type="text" id="certifier" placeholder="Name of person issuing">
-  <label>Designation</label><input type="text" id="designation" placeholder="e.g. Proprietor / Inspector">
   <h2 style="margin-top:22px">Standards followed</h2>
   <div id="checks"></div>
   <h2 style="margin-top:22px">Verify a certificate</h2>
@@ -92,7 +86,7 @@ footer{max-width:1180px;margin:auto;padding:0 16px 28px;color:var(--muted);font-
    <button class="ghost" id="print">Print</button>
    <button class="ghost" id="copylink">Copy verify link</button>
   </div>
-  <p class="note">A4 landscape PDF, ready to print and display in the shop. This is a template certificate issued by the certifier named on it — it is not a government certificate and does not claim any official authority. The shop and certifier are responsible for the accuracy of the details and standards declared.</p>
+  <p class="note">A4 landscape PDF, ready to print and display in the shop. This is a template certificate — it is not a government certificate and does not claim any official authority. The shop is responsible for the accuracy of the details and standards declared.</p>
  </section>
 </main>
 <footer>JhatkaCert · Certificate details stay on your device, nothing is uploaded.</footer>
@@ -2419,17 +2413,10 @@ function newCertNo(){
  const r=Math.floor(1000+Math.random()*9000);
  return `JC-${y}-${r}`;
 }
-function fmtDate(v){
- if(!v)return "—";
- const d=new Date(v+"T00:00:00");
- return d.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
-}
-const today=new Date(), next=new Date();next.setFullYear(next.getFullYear()+1);
-const iso=d=>d.toISOString().slice(0,10);
-$("issue").value=iso(today);$("expiry").value=iso(next);$("certno").value=newCertNo();
+$("certno").value=newCertNo();
 $("regen").onclick=()=>{$("certno").value=newCertNo();draw();save();};
 
-const FIELDS=["business","owner","address","city","phone","certno","issue","expiry","certifier","designation"];
+const FIELDS=["business","owner","address","city","phone","certno"];
 function save(){
  const data={};FIELDS.forEach(f=>data[f]=$(f).value);
  data.std=[...document.querySelectorAll("[data-std]")].map(c=>c.checked);
@@ -2446,12 +2433,12 @@ function load(){
 function payload(){
  const v=id=>$(id).value.trim();
  const d={b:v("business"),o:v("owner"),a:v("address"),c:v("city"),p:v("phone"),
-  n:v("certno"),i:v("issue"),e:v("expiry"),f:v("certifier"),g:v("designation"),
+  n:v("certno"),
   s:STANDARDS.map((_,i)=>document.querySelectorAll("[data-std]")[i].checked?1:0).join("")};
  d.k=checksum(d);return d;
 }
 function checksum(d){
- const str=[d.b,d.o,d.a,d.c,d.p,d.n,d.i,d.e,d.f,d.g,d.s].join("|");
+ const str=[d.b,d.o,d.a,d.c,d.p,d.n,d.i||"",d.e||"",d.f||"",d.g||"",d.s].join("|");
  let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
  return h.toString(36);
 }
@@ -2469,20 +2456,18 @@ function saveCert(){
 function esc(t){return String(t||"—").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
 function showVerify(d,source){
  const box=$("verifyBox"),card=$("verifyCard");
- const expired=d.e&&new Date(d.e+"T23:59:59")<new Date();
  const ok=d.k===checksum(d);
  const stds=STANDARDS.filter((_,i)=>d.s&&d.s[i]==="1");
  card.innerHTML=`<h2>Certificate verification</h2>
-  <span class="badge ${expired?"exp":"ok"}">${expired?"Expired":"Valid"}</span>
+  <span class="badge ok">Certificate found</span>
   <span class="badge" style="background:#f5f5f4;color:#44403c">${ok?"Details match QR checksum":"Checksum mismatch — details may be altered"}</span>
   <div class="vgrid">
    <div><b>Business</b>${esc(d.b)}</div><div><b>Owner</b>${esc(d.o)}</div>
    <div><b>Address</b>${esc([d.a,d.c].filter(Boolean).join(", "))}</div><div><b>Phone</b>${esc(d.p)}</div>
-   <div><b>Certificate no.</b>${esc(d.n)}</div><div><b>Issued</b>${fmtDate(d.i)}</div>
-   <div><b>Valid till</b>${fmtDate(d.e)}</div><div><b>Certifier</b>${esc(d.f)}${d.g?" · "+esc(d.g):""}</div>
+   <div><b>Certificate no.</b>${esc(d.n)}</div>
   </div>
   ${stds.length?`<p style="font-size:14.5px;margin:14px 0 4px"><b>Standards declared:</b><br>${stds.map(s=>"✓ "+esc(s)).join("<br>")}</p>`:""}
-  <p class="note">Source: ${source}. Static verification only: this page has no central registry, so it confirms the details encoded in the QR/link (or saved on this device) and whether the expiry date has passed. It cannot confirm who issued the certificate or that the standards are actually followed. This is not a government certificate.</p>
+  <p class="note">Source: ${source}. Static verification only: this page has no central registry, so it confirms the details encoded in the QR/link (or saved on this device). It cannot confirm who issued the certificate or that the standards are actually followed. This is not a government certificate.</p>
   <div class="actions"><button class="ghost" onclick="document.getElementById('verifyBox').style.display='none';history.replaceState(null,'',location.pathname)">Close</button></div>`;
  box.style.display="block";box.scrollIntoView({behavior:"smooth"});
 }
@@ -2523,7 +2508,6 @@ function draw(){
  const v=id=>$(id).value.trim();
  const business=v("business")||"Your Shop Name";
  const owner=v("owner"),address=v("address"),city=v("city"),phone=v("phone");
- const certifier=v("certifier")||"Certifier Name",designation=v("designation")||"Designation";
  const stds=STANDARDS.filter((s,i)=>document.querySelectorAll("[data-std]")[i].checked);
  // background + borders
  x.fillStyle="#fffdf7";x.fillRect(0,0,W,H);
@@ -2576,7 +2560,7 @@ function draw(){
  x.textAlign="center";
  // cert details line
  x.fillStyle="#44403c";x.font="29px system-ui,sans-serif";
- x.fillText(`Certificate No. ${v("certno")||"—"}    ·    Issued ${fmtDate(v("issue"))}    ·    Valid till ${fmtDate(v("expiry"))}`,W/2,Math.min(y,H-300));
+ x.fillText(`Certificate No. ${v("certno")||"—"}`,W/2,Math.min(y,H-300));
  // seal
  const sx=W/2,sy=H-215;
  x.strokeStyle="#7a1f1f";x.lineWidth=3;x.beginPath();x.arc(sx,sy,86,0,7);x.stroke();
@@ -2587,15 +2571,12 @@ function draw(){
  // signatures
  x.fillStyle="#1c1917";x.font="600 31px Georgia,serif";
  x.fillText(owner||"Owner",330,H-215);
- x.fillText(certifier,W-330,H-215);
  x.strokeStyle="#a8a29e";x.lineWidth=1.5;
  x.beginPath();x.moveTo(180,H-192);x.lineTo(480,H-192);x.stroke();
- x.beginPath();x.moveTo(W-480,H-192);x.lineTo(W-180,H-192);x.stroke();
  x.fillStyle="#78716c";x.font="24px system-ui,sans-serif";
  x.fillText("Shop Owner",330,H-158);
- x.fillText(designation,W-330,H-158);
  x.font="21px system-ui,sans-serif";x.fillStyle="#a8a29e";
- x.fillText("Template certificate issued by the certifier named above. Not a government certificate.",W/2,H-96);
+ x.fillText("Template certificate. Not a government certificate.",W/2,H-96);
 }
 document.addEventListener("input",()=>{draw();save();});
 load();draw();
